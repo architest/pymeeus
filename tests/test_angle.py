@@ -218,6 +218,15 @@ def test_angle_dms_str():
         "ERROR: In 2nd dms_str() test, the output value doesn't match"
 
 
+def test_ra_str_rounding_at_full_turn():
+    for degrees in (359.999999, -359.999999):
+        angle = Angle(degrees)
+        assert angle.ra_str(n_dec=2) == Angle(0).ra_str(n_dec=2)
+        assert angle.ra_str(False, 2) == "0:0:0.0"
+    assert Angle(359.9999).ra_str(False, 2) == "23:59:59.98"
+    assert Angle(23.999999).dms_str(False, 2) == "24:0:0.0"
+
+
 def test_angle_ra_str():
     """Tests ra_str() method of Angle class"""
     a = Angle(138.75)

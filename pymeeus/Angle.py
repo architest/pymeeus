@@ -444,6 +444,9 @@ class Angle(object):
         49d 13' 42.48''
         """
 
+        return self._format_sexagesimal(fancy, n_dec, 360.0)
+
+    def _format_sexagesimal(self, fancy, n_dec, full_turn):
         if not isinstance(n_dec, int):
             raise TypeError("Invalid input value")
         d, m, s, sign = Angle.deg2dms(self._deg)
@@ -455,8 +458,8 @@ class Angle(object):
             if abs(m - 60.0) < TOL:
                 m = 0
                 d += 1.0
-            if d >= 360.0:
-                d -= 360.0
+            if d >= full_turn:
+                d -= full_turn
         if fancy:
             if d != 0:
                 return "{}d {}' {}''".format(int(sign * d), m, s)
@@ -517,7 +520,7 @@ class Angle(object):
         """
 
         a = Angle(self()) / 15.0
-        s = a.dms_str(fancy, n_dec)
+        s = a._format_sexagesimal(fancy, n_dec, 24.0)
         if fancy:
             s = s.replace("d", "h")
         return s
