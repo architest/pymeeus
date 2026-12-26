@@ -2044,7 +2044,7 @@ ORBITAL_ELEM = [
     [30.110386869, -0.0000001663, 0.00000000069, 0.0],      # a
     [0.00945575, 0.000006033, 0.0, -0.00000000005],         # e
     [1.769953, -0.0093082, -0.00000708, 0.000000027],       # i
-    [131.748057, 1.1022039, 0.00025952, -0.000000637],      # Omega
+    [131.784057, 1.1022039, 0.00025952, -0.000000637],      # Omega
     [48.120276, 1.4262957, 0.00038434, 0.00000002]          # pie
 ]
 """This table contains the parameters to compute Neptune's orbital elements for
@@ -2054,7 +2054,7 @@ the mean equinox of date. Based in Table 31.A, page 213"""
 ORBITAL_ELEM_J2000 = [
     [304.348665, 218.4862002, 0.00000059, -0.000000002],    # L
     [1.769953, 0.0002256, 0.00000023, 0.0],                 # i
-    [131.748057, -0.0061651, -0.00000219, -0.000000078],    # Omega
+    [131.784057, -0.0061651, -0.00000219, -0.000000078],    # Omega
     [48.120276, 0.0291866, 0.0000761, 0.0]                  # pie
 ]
 """This table contains the parameters to compute Neptune's orbital elements for
@@ -2141,9 +2141,9 @@ class Neptune(object):
         >>> print(round(i, 6))
         1.763855
         >>> print(round(ome, 5))
-        132.46986
+        132.50586
         >>> print(round(arg, 6))
-        -83.415521
+        -83.451521
         """
 
         return orbital_elements(epoch, ORBITAL_ELEM, ORBITAL_ELEM)
@@ -2177,9 +2177,9 @@ class Neptune(object):
         >>> print(round(i, 6))
         1.770101
         >>> print(round(ome, 5))
-        131.74402
+        131.78002
         >>> print(round(arg, 6))
-        -83.6046
+        -83.6406
         """
 
         return orbital_elements(epoch, ORBITAL_ELEM, ORBITAL_ELEM_J2000)
@@ -2451,8 +2451,8 @@ def main():
     print_me("Semimajor axis of the orbit (UA)", round(a, 8))  # 30.11038676
     print_me("Eccentricity of the orbit", round(e, 7))  # 0.0094597
     print_me("Inclination on plane of the ecliptic", round(i, 6))  # 1.763855
-    print_me("Longitude of the ascending node", round(ome, 5))  # 132.46986
-    print_me("Argument of the perihelion", round(arg, 6))  # -83.415521
+    print_me("Longitude of the ascending node", round(ome, 5))  # 132.50586
+    print_me("Argument of the perihelion", round(arg, 6))  # -83.451521
 
     print("")
 
