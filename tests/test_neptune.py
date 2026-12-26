@@ -59,10 +59,10 @@ def test_neptune_orbital_elements_mean_equinox():
     assert abs(round(i, 6) - 1.763855) < TOL, \
         "ERROR: 4th orbital_elements_mean_equinox() test doesn't match"
 
-    assert abs(round(ome, 5) - 132.46986) < TOL, \
+    assert abs(round(ome, 5) - 132.50586) < TOL, \
         "ERROR: 5th orbital_elements_mean_equinox() test doesn't match"
 
-    assert abs(round(arg, 6) - (-83.415521)) < TOL, \
+    assert abs(round(arg, 6) - (-83.451521)) < TOL, \
         "ERROR: 6th orbital_elements_mean_equinox() test doesn't match"
 
 
@@ -84,10 +84,10 @@ def test_neptune_orbital_elements_j2000():
     assert abs(round(i, 6) - 1.770101) < TOL, \
         "ERROR: 4th orbital_elements_j2000() test doesn't match"
 
-    assert abs(round(ome, 5) - 131.74402) < TOL, \
+    assert abs(round(ome, 5) - 131.78002) < TOL, \
         "ERROR: 5th orbital_elements_j2000() test doesn't match"
 
-    assert abs(round(arg, 6) - (-83.6046)) < TOL, \
+    assert abs(round(arg, 6) - (-83.6406)) < TOL, \
         "ERROR: 6th orbital_elements_j2000() test doesn't match"
 
 

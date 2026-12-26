@@ -67,11 +67,11 @@ Print mean orbital elements for Neptune at 2065.6.24::
 
     print_me("Longitude of the ascending node", round(ome, 5))
 
-    # Longitude of the ascending node: 132.46986
+    # Longitude of the ascending node: 132.50586
 
     print_me("Argument of the perihelion", round(arg, 6))
 
-    # Argument of the perihelion: -83.415521
+    # Argument of the perihelion: -83.451521
 
 Compute the time of the conjunction close to 1993/10/1::
 
