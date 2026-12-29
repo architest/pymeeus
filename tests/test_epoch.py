@@ -254,6 +254,21 @@ def test_epoch_jewish_pesach():
     assert t[0] == 4 and t[1] == 10, \
         "ERROR: 1st jewish_pesach() test, output doesn't match"
 
+    # First day of Pesach (15 Nisan) for several Gregorian years, covering
+    # different values of the Gregorian correction 'S'
+    pesach = {
+        1583: (4, 7), 1700: (4, 4), 1800: (4, 10), 1948: (4, 24),
+        2001: (4, 8), 2004: (4, 6), 2021: (3, 28), 2023: (4, 6),
+        2024: (4, 23), 2025: (4, 13), 2026: (4, 2), 2100: (4, 24)
+    }
+    for year in sorted(pesach):
+        assert Epoch.jewish_pesach(year) == pesach[year], \
+            "ERROR: jewish_pesach() doesn't match for year {}".format(year)
+
+    # Julian years do not use the Gregorian correction
+    assert Epoch.jewish_pesach(1582) == (4, 7), \
+        "ERROR: jewish_pesach() doesn't match for year 1582"
+
 
 def test_epoch_moslem2gregorian():
     """Tests the moslem2gregorian() method of Epoch class"""

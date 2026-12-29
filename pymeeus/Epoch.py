@@ -1065,6 +1065,8 @@ class Epoch(object):
 
         >>> Epoch.jewish_pesach(1990)
         (4, 10)
+        >>> Epoch.jewish_pesach(2024)
+        (4, 23)
         """
 
         # This algorithm is described in pages 71-73 of Meeus book
@@ -1077,7 +1079,7 @@ class Epoch(object):
         b = year % 4
         q = (-1.904412361576 + 1.554241796621 * a
              + 0.25 * b - 0.003177794022 * year + s)
-        j = (iint(q) + 3 * year + 5 * b + 2 + s) % 7
+        j = (iint(q) + 3 * year + 5 * b + 2 - s) % 7
         r = q - iint(q)
         if j == 2 or j == 4 or j == 6:
             d = iint(q) + 23
