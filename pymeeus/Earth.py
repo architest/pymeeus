@@ -2937,8 +2937,12 @@ class Earth(object):
             phi = radians(latitude)  # Convert to radians
         else:
             phi = latitude.rad()  # It is an Angle. Call method rad()
-        return (0.9983271 + 0.0016764 * cos(2.0 * phi)
-                - 0.0000035 * cos(4.0 * phi))
+        # For reduced latitude u, tan(u) = (b/a) tan(phi). Divide
+        # cos(u)**2 + (b/a)**2 sin(u)**2 through by cos(u)**2.
+        ratio = 1.0 - self._ellip._f
+        t = ratio * tan(phi)
+        z = ratio * t
+        return sqrt((1.0 + z * z) / (1.0 + t * t))
 
     def rho_sinphi(self, latitude, height):
         """Method to compute the rho*sin(phi') term, needed in the calculation

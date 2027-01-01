@@ -58,6 +58,15 @@ def test_earth_rho():
         "ERROR: 1st rho() test, output doesn't match"
 
 
+def test_pm_radius():
+    from pymeeus.Earth import Ellipsoid
+
+    earth = Earth(Ellipsoid(6371000.0, 0.0, 7.29e-5))
+    assert abs(earth.rho(60.0) - 1.0) < TOL
+    earth.set(Ellipsoid(6371000.0, 0.01, 7.29e-5))
+    assert abs(earth.rho(Angle(-90)) - 0.99) < TOL
+
+
 def test_earth_rho_sinphi():
     """Tests the rho_sinphi() method of Earth class"""
 
